@@ -1,90 +1,43 @@
 # Collapse OS
 
-*Bootstrap post-collapse technology*
+*Технология первоночальной загрузки (bootstrap) в пост апокалипсисе*
 
-Collapse OS is a Forth operating system and a collection of tools and
-documentation with a single purpose: preserve the ability to program micro-
-controllers through civilizational collapse.
+Winter is coming - Грядет зима и операционная система Collapse OS стремится смягчить жизнь в тяжелые времена. Это Forth операционная система (почему Forth?) и коллекция инструментов и документации, собранных с одной целью: сохранить возможность к программиррованию микрроконтроллеров во времена, когда наступит коллапс нашей цивилизации (пост апокалипсис). Предназначена для:
 
-It it designed to:
+1. Запуска на минимальных импровизированных самодельных машинах.
+2. Интерфейсов с помощью подручных средств (паралелльный интерфейс, клавиатура, дисплей).
+3. Редактирования текстовых файлов
+4. Компиляции ассемблерного кода для широкого спектра процессоров(CPU) и микроконтроллеров(MCU).
+5. Считывания и записи с широкого спектра устройств хранения данных.
+6. Сборки самой себя для развертывания на другой машине
 
-1. Run on minimal and improvised machines.
-2. Interface through improvised means (serial, keyboard, display).
-3. Edit text files.
-4. Compile assembler source files for a wide range of MCUs and CPUs.
-5. Read and write from a wide range of storage devices.
-6. Assemble itself and deploy to another machine.
+Кроме того, цель этого проекта - быть автономным и самодостаточным. Имея копию этого проекта, способный
+и творческий челове должен уметь создавать и устанавливать Collapse OS без внешних ресурсов (например Интернета)
+на машине имеющейся у него архитектуры, собранной из добытых деталей с помощью низкотехнологиичных инструментов. 
 
-Additionally, the goal of this project is to be as self-contained as possible.
-With a copy of this project, a capable and creative person should be able to
-manage to build and install Collapse OS without external resources (i.e.
-internet) on a machine of her design, built from scavenged parts with low-tech
-tools.
+# Status
+Проект Collapse OS готов! Вы можете скачать его тут. Основные моменты:
 
-## Git repository no longer updated
+* Запускается на Z80, 8086, 6809 и 6502 с очень слабыми ресурсами. [См. список поддерживаемого оборудования](hardware).
+* Может компилировать ассемблер Z80, AVR, 8086, 6809 и 6502 в двоичные коды.
+* Может дизассемблировать 6502 и 6809.
+* Может эмулировать 6502 and 6809 (в самой Collapse OS!).
+* Может программирровать AVR микроконтроллеры.
+* Имеется текстовый редактор командной строки Forth'а в традиционном виде, а так же текстовый редактор, вдохновленный UNIX VI.
+* Имеется визуальный редактор двоичного кода
+* Имеется полноценный, не плохо оснащенный интерпретатор Forth.
+* Очено просто: реальная часть кода(за исключением CVM, POSIX tools, doc, но включая в себя все, что потребуется компьютеру после коллапса, чтобы полностью выполнять свои задачи на всех поддерживаемых устройствах) составляет менее 200 килобайт.
+* Выполняется в любом POSIX окружении в виртуальной машине, написанной на С.
+Built from a POSIX environment with minimal tooling: only cc, make and curses are needed.
+* Собирается в среде POSIX с минимальным набором инструментов: требуется только cc, make и curses
 
-In the wake of my rejection of modern software and complexity, I've stopped
-using git to manage versioning in Collapse OS because I consider RCS to be
-sufficient. The commit adding this message is therefore the last I'm adding.
+# Начало работы
+Collapse OS можно скачать тут
 
-Further improvements of Collapse OS are available on [Collapse OS' website][web]
-as tarballs of the project including RCS metadata. Those tarballs are updated
-regularly.
+Документация в текстовых файлах находится в "doc/". Начиная от "intro.txt". Кроме того, James Stanley хостит онлайн версию документации Collapse OS для просмотра через браузер
 
-## Getting started
+Другой интересной альтернативой является экспорт документации в формате PDF от Michael Schierl (код для генерации). В отличие от экспорта James'а, оно не обновляется автоматически, но это отличный способ распечатать все сразу
 
-Documentation is in text files in `doc/`. Begin with `intro.txt`.
+You can also try Collapse OS directly on your browser with Michael Schierl's JS Collapse OS emulator which is awesome but it isn't always up to date. The "Javascript Forth" version is especially awesome: it's not a z80 emulator, but a javascript port of Collapse OS!
 
-Collapse OS can run on any POSIX platform and builds easily.
-See `/cvm/README.md` for instructions.
-
-Alternatively, there's also [Michael Schierl's JS Collapse OS emulator][jsemul]
-which is awesome and allows you to run Collapse OS from your browser, but it
-isn't always up to date. The "Javascript Forth" version is especially awesome:
-it's not a z80 emulator, but a *javascript port of Collapse OS*!
-
-## Organisation of this repository
-
-* `blk.fs`: Collapse OS filesystem's content. See below.
-* `cvm`: A C implementation of Collapse OS, allowing it to run natively on any
-         POSIX platform.
-* `doc`: Documentation.
-* `arch`: collection of makefiles that assemble Collapse OS on different
-          machines.
-* `tools`: Tools for working with Collapse OS from "modern" environments. For
-           example, tools for facilitating data upload to a Collapse OS machine
-           through a serial port.
-* `emul`: Tools for running Collapse OS in an emulated environment.
-* `tests`: Automated test suite for the whole project.
-
-## blk.fs
-
-This file is a big text file containing the "real deal", that is, the contents
-of Collapse OS' filesystem. That filesystem contains everything that a
-post-collapse computer would manage, that is, all Forth and assembler source
-code for the tools it needs to fulfill its goals.
-
-The Collapse OS filesystem is a simple sequence of 1024 bytes blocks. That is
-not very workable in the text editor of a modern system. `blk.fs` represents an
-"unpacked" view of that block system. Each block (16 lines max per block, 64
-chars max per line) begins with a marker indicating the block number of the
-contents that follow.
-
-Blocks must be in ascending order.
-
-That file can be "packed" to a real blkfs with `/tools/blkpack`. A real blkfs
-can be "unpacked" to its text file form with `/tools/blkunpack`.
-
-## Status
-
-The project unfinished but is progressing well! See [Collapse OS' website][web]
-for more information.
-
-## Looking for the assembler version?
-
-The Forth-based Collapse OS is the second incarnation of the concept. The first
-one was entirely written in z80 assembly. If you're interested in that
-incarnation, checkout the `z80asm` branch.
-
-[web]: http://collapseos.org
-[jsemul]: https://schierlm.github.io/CollapseOS-Web-Emulator/
+Еще можно попробовать Collapse OS напрямую в вашем браузерре с эмулятором от Michael Schierl's - JS Collapse OS emulator который просто потрясающий, но он не всегда актуален. Версия "JavaScript Forth" особенно удивительна: это не эмулятор z80, а порт Collapse OS на JavaScript!

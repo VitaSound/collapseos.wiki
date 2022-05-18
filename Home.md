@@ -61,9 +61,15 @@ Collapse OS изначально располагалась на [Github](https:
 Вот список связанных тем, которые заслуживают внимания по мнению автора проекта:
 
 [Public Domain Books to Restart Computer Technology](https://blogbyjoshcogliati.blogspot.com/2021/05/public-domain-books-to-restart-computer.html)
+
 [Civboot: a civilizational bootstrapper](https://github.com/civboot/civboot)
+
 [Simplifier](https://simplifier.neocities.org/)
+
 [Sci.Electronics.Repair FAQ](https://www.repairfaq.org/)
+
 [The Vintage Technology Digital Archive](http://vtda.org/)
+
 [A big collection of Apple-related documentation](https://www.apple.asimov.net/)
+
 [Daniel Marks' electronic designs focusing on resilience](https://github.com/profdc9/)
